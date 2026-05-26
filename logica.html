@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css ">
+    <title>Document</title>
+</head>
+<body>
+  <header>
+        <div class="enlace"> <a href="inicio.html">inicio</a> </div>
+    <div class="enlace">  <a href="servicios.html">servicios</a> </div>
+    <div class="enlace"> <a href="encuesta.html"> Formulario </a></div>
+    <div class="enlace"> <a href="base.html">Base de Datos</a></div>
+    <div class="enlace"> <a href="logica.html"> código y lógica </a></div>
+    <div class="enlace"> <a href="contacto.html"> contactanos </a></div>
+    <div class="enlace"><a href="integrant.html"> Nosotros </a></div>
+  </header>
+    
+    
+    <h2>Código lógica de programación</h2>
+        <div class="codigo">
+             <pre>
+            <code>
+                    import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+        iniciar();
+    }
+
+    public static void iniciar(){
+        Scanner sc =  new Scanner(System.in);
+       String nombre;
+       int edad;
+
+        nombre = solicitarNombre(sc);
+        edad = solicitarEdad(sc);
+
+
+    }
+    public static String solicitarNombre(Scanner sc){
+     String nombre;
+
+        while (true){
+            System.out.println("Ingrese nombre de usuario");
+            nombre = sc.nextLine(); //Captura el nombre de usuario
+            if (validarLogNombre(nombre)){
+                nombre = normalizacionNombre(nombre);
+                break; //Rompo el loop para que salga del while, la validación debe ser verdadera para salir
+
+            }else {
+                System.out.println("El nombre de usuario dbe tener 3 a 10 caracteres");
+            }
+
+        }
+
+        return nombre;
+    }
+
+    public static boolean validarLogNombre(String nombre){ // Metodo para validar longitud del nombre
+
+        if(nombre.length() <= 3){ // Se puede resumir en returno nombre.length() < 3; d
+            return false;
+        }else {
+            return true;
+        }
+    }
+
+    public static String normalizacionNombre(String nombre){ //Metodo para poner el nombre en mayuscula
+        nombre = nombre.trim().toUpperCase();
+        return nombre;
+    }
+
+    public static int solicitarEdad(Scanner sc){
+        int edad;
+        while (true){
+            System.out.println("Ingrese su edad: ");
+            while (!sc.hasNextInt()){ //Valida que el usuario ingrese un numero entero
+                System.out.println("Por favor ingrese un numero entero para la edad");
+                sc.nextLine(); // Limpia el buffer del scanner
+            }
+            edad = sc.nextInt();
+            sc.nextLine(); // Limpia el buffer del scanner
+            if (validarEdad(edad)){
+                return edad;
+            }else {
+                System.out.println("Error, la edad debe ser un numero entero entre 18 y 62");
+            }
+        }
+    }
+
+    public static boolean validarEdad(int edad){
+        if (edad < 18 || edad > 62){
+            return false;
+        }else {
+            return true;
+        }
+    }
+
+}
+
+            </code>
+        </pre>
+        </div>
+
+        <footer>
+  <p>© 2026 Mi Proyecto Integrador</p>
+  <div class="redes">
+    <img src="img/facebook.png" alt="Facebook">
+    <img src="img/insta.png" alt="Instagram">
+    <img src="img/x.png" alt="X">
+  </div>
+  <p>📩 Contacto: oscarvelasquecuadrado11@gmail.com</p>
+</footer>
+</body>
+</html>
